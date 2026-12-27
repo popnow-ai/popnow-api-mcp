@@ -1,0 +1,22 @@
+{
+  "name": "popnow-api",
+  "version": "0.3.0",
+  "description": "Developer MCP for PopNow: run any AI image, video and audio model with an API key, billed in USD.",
+  "settings": [
+    {
+      "name": "PopNow API Key",
+      "description": "PopNow API key (sk-popnow-...) from https://popnow.ai/api/console/keys",
+      "envVar": "POPNOW_API_KEY",
+      "sensitive": true
+    }
+  ],
+  "mcpServers": {
+    "popnow-api": {
+      "httpUrl": "https://api.popnow.ai/api/v1/mcp",
+      "headers": {
+        "Authorization": "Bearer ${POPNOW_API_KEY}"
+      },
+      "timeout": 180000
+    }
+  }
+}
